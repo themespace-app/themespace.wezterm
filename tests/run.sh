@@ -69,9 +69,10 @@ start() {
   pid=$!
   until_so "WezTerm didn't start" [ -s "$home/said" ] || { cat "$home/log" >&2; exit 1; }
 }
-# As a person would. It draws slowly without a graphics card.
+# As a person would. It draws slowly without a graphics card, and reading the settings again closes
+# what's open.
 keys() { "${PYTHON:-python3}" "$here/tests/keys.py" "$@"; sleep 1; }
-pick() { keys ctrl+shift+p; keys "text:ThemeSpace: Themes"; keys Return; keys "text:$1"; keys Return; }
+pick() { sleep 2; keys ctrl+shift+p; keys "text:ThemeSpace: Themes"; keys Return; keys "text:$1"; keys Return; }
 
 step "nothing changes until a pick"
 start; until_so "theirs isn't on" back "#123456"
