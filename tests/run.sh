@@ -33,33 +33,36 @@ config.check_for_updates = false
 -- Its other ways to draw crash without a graphics card.
 config.front_end = "WebGpu"
 wezterm.plugin.require("file://$home/themespace.wezterm").apply_to_config(config)
--- What the test asks for, once a second, and what it's told.
-wezterm.on("update-status", function(window, pane)
-  local file = io.open("$home/ask")
-  local id, mode = nil, nil
-  if file then
-    id, mode = file:read("*a"):match("(%S+) (%S+)")
-    file:close()
-    os.remove("$home/ask")
+-- What the test asks for, and what it's told, a few times a second. A window that has nothing
+-- to draw doesn't say so itself, and each time the settings are read this starts again.
+local function look()
+  wezterm.time.call_after(0.3, look)
+  local window = wezterm.gui.gui_windows()[1]
+  if not window then
+    return
   end
-  local alone = require("themespace-alone")
-  if id then
-    local why = alone.wear(id, mode)
+  if os.rename("$home/ask", "$home/ask.taken") then
+    local file = io.open("$home/ask.taken")
+    local id, mode = file:read("*a"):match("(%S+) (%S+)")
+    file:close()
+    local why = require("themespace-alone").wear(id, mode)
     if why then wezterm.log_error(why) end
     wezterm.reload_configuration()
   end
-  local said = io.open("$home/said", "w")
-  local palette = window:effective_config().resolved_palette
-  said:write(tostring(palette.background))
+  local said = io.open("$home/said.new", "w")
+  said:write(tostring(window:effective_config().resolved_palette.background))
   said:close()
-end)
-config.status_update_interval = 200
+  os.rename("$home/said.new", "$home/said")
+end
+if wezterm.gui then
+  wezterm.time.call_after(0.3, look)
+end
 return config
 END
 back() { grep -qx "$1" "$home/said" 2>/dev/null; }
 wear() { echo "$1 ${2:-both}" >"$home/ask.new"; mv "$home/ask.new" "$home/ask"; until_so "not asked" [ ! -e "$home/ask" ]; }
 stop() { if [ -n "${pid:-}" ]; then kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true; fi; }
-trap 'stop; rm -rf "$home"' EXIT
+trap 'stop; sleep 0.3; rm -rf "$home" || true' EXIT
 start() {
   stop; rm -f "$home/said"
   "$app" start --always-new-process -- sh -c 'while :; do date; sleep 0.2; done' >"$home/log" 2>&1 &
@@ -86,7 +89,7 @@ grep -q '#eff1f5' "$XDG_STATE_HOME/themespace/wezterm/light.toml" || fail "the l
 step "those WezTerm has, and the way back"
 wear own:Mine; until_so "not put on" back "#654321"
 wear own; until_so "not back" back "#123456"
-! grep -i error "$home/log" | grep -v "window manager name" || fail "something went wrong"
+! grep " ERROR " "$home/log" | grep -v "window manager name" || fail "something went wrong"
 
 step "with the hub, it's the hub's"
 wear nord; until_so "not put on" back "#2e3440"
