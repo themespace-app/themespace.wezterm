@@ -38,7 +38,7 @@ local function carried()
   for line in read(folder .. "themes.tsv"):gmatch("[^\n]+") do
     if not names then
       names = {}
-      for name in line:gmatch("%S+") do
+      for name in line:match("^[^\t]*"):gmatch("%S+") do
         names[#names + 1] = name
       end
     else
