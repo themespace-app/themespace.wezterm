@@ -5,8 +5,8 @@
   <a href="https://themespace.app/explore"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/themes-dark.svg"><img src="docs/readme/themes-light.svg" height="22" alt="themes: 661"></picture></a>
 </p>
 
-Open WezTerm's command palette with `Ctrl` `Shift` `P`, choose **ThemeSpace: Themes**, then a tab, and pick one.
-It's on at once, in every window.
+Open WezTerm's command palette with `Ctrl` `Shift` `P`, choose **ThemeSpace: Themes**,
+and type a theme's name or open a tab. It's on at once, in every window.
 
 - **661 themes come with it.** WezTerm's own schemes and the ones you added are in the same list.
 - **Tabs** for your favorites, your own, ThemeSpace's, what people share, and collections. In each, type

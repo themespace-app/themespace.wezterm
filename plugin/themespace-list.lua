@@ -190,15 +190,17 @@ local function open(window, pane, mode)
     return { "← Back", run_it }
   end
 
+  local own_settings = { "                   My own settings", function()
+    put_on(nil)
+  end }
+
   local function show(title, found, back)
     local rows = { back and back_to(back) }
     for _, theme in ipairs(found) do
       rows[#rows + 1] = row_of(theme)
     end
     if title == "All" and pick then
-      rows[#rows + 1] = { "                   My own settings", function()
-        put_on(nil)
-      end }
+      rows[#rows + 1] = own_settings
     end
     choose(("%s · %d of %d"):format(title, #found, #those(function()
       return true
@@ -375,6 +377,15 @@ local function open(window, pane, mode)
           first()
         end }
       end
+    end
+    -- All of them are here too, so typing a name finds one right away.
+    for _, theme in ipairs(those(function()
+      return true
+    end)) do
+      rows[#rows + 1] = row_of(theme)
+    end
+    if pick then
+      rows[#rows + 1] = own_settings
     end
     local others = #all.others > 0 and " · also changes " .. table.concat(all.others, ", ") or ""
     if #others > 40 then

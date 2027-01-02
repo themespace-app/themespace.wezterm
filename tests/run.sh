@@ -113,7 +113,8 @@ step "nothing changes until a pick"
 start; until_so "theirs isn't on" back "#123456"
 
 step "a pick puts it on"
-pick dracula; until_so "not put on" back "#282a36"
+# Its name can be typed right away, as every theme is under the tabs.
+menu; row dracula; until_so "not put on" back "#282a36"
 
 step "it stays when WezTerm starts again"
 start; until_so "not kept" back "#282a36"
