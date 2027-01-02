@@ -95,6 +95,8 @@ row() {
 answer() { until_so "no question" shows "$1"; sleep 0.3; keys "text:$2" Return; }
 shows() { grep -qF -- "$1" "$home/screen"; }
 hides() { ! shows "$1"; }
+# A step back is there once the first list is, and only then can something be typed into it.
+tabs() { until_so "no way back" shows " · Esc closes"; }
 site() {
   python3 "$here/tests/site.py" "$home" "$here/data/themes.tsv" >"$home/port" 2>"$home/site.log" & site=$!
   until_so "no website" [ -s "$home/port" ]
@@ -162,7 +164,7 @@ shot collection
 asked 0 || fail "it asked when nobody did"
 
 step "only Community asks, and nothing bad comes out of it"
-row; until_so "no way back" shows "Gruvbox  (9 themes)"; keys Escape; row community
+row; until_so "no way back" shows "Gruvbox  (9 themes)"; keys Escape; tabs; row community
 until_so "nothing came" shows "Community · 2 themes"
 shot community
 shows "Moss" || fail "Moss isn't there"
@@ -181,15 +183,15 @@ menu; shows "Make Sly" || fail "it can't be a favorite"; row "make sly"; until_s
 step "imports by code and by link"
 row import; answer "its code or link" "K7M2-QX9A, https://themespace.app/themes/kqmx-htzr?x=1"
 until_so "not in Mine" shows "Mine · 3 of"; shows "Fern" || fail "the link isn't there"; shows "Moss" || fail "the code isn't there"
-row; row import; answer "its code or link" "nord"; until_so "it says nothing" shows "That isn't a theme's code or link."
+row; tabs; row import; answer "its code or link" "nord"; until_so "it says nothing" shows "That isn't a theme's code or link."
 row again; answer "its code or link" "BBBBB"; until_so "it says nothing" shows "No theme you can open has the code BBBBB."
 
 step "without internet, they're all still there"
 export THEMESPACE_SERVER=http://127.0.0.1:1; start; until_so "not kept" back "#101112"
 menu; row favorites; until_so "no favorites" shows "● ★ Sly"
-row; row community; until_so "it doesn't say so" shows "Couldn't reach ThemeSpace."
+row; tabs; row community; until_so "it doesn't say so" shows "Couldn't reach ThemeSpace."
 row again; until_so "it doesn't say so again" shows "Couldn't reach ThemeSpace."
-row; row mine; until_so "not in Mine" shows "Mine · 3 of"; row moss; until_so "not put on" back "#0b1a12"
+row; tabs; row mine; until_so "not in Mine" shows "Mine · 3 of"; row moss; until_so "not put on" back "#0b1a12"
 menu; row "out of mine"; until_so "not taken out" shows "Mine          2"; keys Escape
 ! grep " ERROR " "$home/log" | grep -v "window manager name" || fail "something went wrong"
 
@@ -215,7 +217,7 @@ for tab in "Favorites     1" "Mine          2" "Official      1" "Collections   
 row "make from"; until_so "not starred" shows "Favorites     2"; told "--star -- x" || fail "the hub wasn't told"
 row community; until_so "it says nothing" shows "Looking on ThemeSpace…"; until_so "nothing came" shows "Moss"; hides "An option" || fail "an ID can be an option"
 row search; answer "an author's name" "-moss"; until_so "the words are an option" told "--online --json -- -moss"; until_so "nothing came" shows "Community: -moss · 1 theme"
-row; row import; answer "its code or link" "-x kqmx-htzr"; until_so "not there" shows "Fern"; told "--import --json -- -x kqmx-htzr" || fail "the hub wasn't told"
+row; tabs; row import; answer "its code or link" "-x kqmx-htzr"; until_so "not there" shows "Fern"; told "--import --json -- -x kqmx-htzr" || fail "the hub wasn't told"
 row fern; until_so "not picked" told "kqmxhtzr --mode both"
 
 step "only the hub's file, with an old hub"
