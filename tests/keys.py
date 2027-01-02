@@ -6,8 +6,8 @@ import time
 from Xlib import XK, X, display
 from Xlib.ext import xtest
 
-NAMES = {"ctrl": "Control_L", "shift": "Shift_L", " ": "space", ":": "colon"}
-SHIFTED = ":"
+NAMES = {"ctrl": "Control_L", "shift": "Shift_L", " ": "space", ":": "colon", "-": "minus", ",": "comma", ".": "period", "/": "slash", "?": "question", "=": "equal"}
+SHIFTED = ":?"
 screen = display.Display()
 for window in reversed(screen.screen().root.query_tree().children):
     size = window.get_geometry()
@@ -27,4 +27,4 @@ for key in sys.argv[1:]:
             xtest.fake_input(screen, X.KeyRelease, code)
         screen.sync()
         time.sleep(0.04)
-    time.sleep(0.5)
+    time.sleep(0.2)

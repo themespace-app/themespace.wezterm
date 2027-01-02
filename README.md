@@ -2,17 +2,22 @@
 
 <p>
   <a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/license-dark.svg"><img src="docs/readme/license-light.svg" height="22" alt="license: MIT"></picture></a>
-  <a href="https://themespace.app/explore"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/themes-dark.svg"><img src="docs/readme/themes-light.svg" height="22" alt="themes: 447"></picture></a>
+  <a href="https://themespace.app/explore"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/themes-dark.svg"><img src="docs/readme/themes-light.svg" height="22" alt="themes: 661"></picture></a>
 </p>
 
-Open WezTerm's command palette with `Ctrl` `Shift` `P`, choose **ThemeSpace: Themes**, pick one. It's on
-at once, in every window.
+Open WezTerm's command palette with `Ctrl` `Shift` `P`, choose **ThemeSpace: Themes**, then a tab, and pick one.
+It's on at once, in every window.
 
-- **447 themes come with it.** WezTerm's own schemes and the ones you added are in the same list.
+- **661 themes come with it.** WezTerm's own schemes and the ones you added are in the same list.
+- **Tabs** for your favorites, your own, ThemeSpace's, what people share, and collections. In each, type
+  to find a theme. Esc goes a step back.
+- **Favorites.** Put a theme on, and the list of tabs has a row that makes it one.
+- **More online.** Community has what people publish on [themespace.app](https://themespace.app/explore).
+  Import takes a theme's code or link. What you put on or import stays, also without internet.
 - **Different themes for light and dark**, from the palette too. WezTerm follows your computer.
-- **"My own settings"**, last in the list, goes back to what you had. Your `wezterm.lua` never changes.
+- **"My own settings"**, last in All, goes back to what you had. Your `wezterm.lua` never changes.
 
-It works offline, contacts nobody, and needs nothing else installed.
+It works offline. Only Community and importing contact ThemeSpace. They send what you typed, and need curl.
 
 ## Install it
 
